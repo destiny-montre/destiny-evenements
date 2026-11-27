@@ -1,0 +1,1465 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DESTINY ÉVÉNEMENT — Choose Your Sound</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black:#1e1e1e;
+  --black2:#111111;
+  --white:#fffdf9;
+  --cream:#f5eee5;
+  --gold:#c99a35;
+  --gold2:#f3d58c;
+  --grey:#99938d;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Montserrat,sans-serif;
+  overflow-x:hidden;
+}
+
+button {font:inherit;cursor:pointer}
+
+a {color:inherit;text-decoration:none}
+
+/* DECORATIONS */
+
+.star {
+  position:fixed;
+  color:#e9e1d5;
+  font-size:65px;
+  opacity:.65;
+  pointer-events:none;
+  z-index:0;
+  animation:twinkle 4s infinite alternate;
+}
+
+.star.one {top:80px;left:20px}
+.star.two {bottom:50px;right:25px;font-size:85px}
+.star.three {top:48%;right:15px;font-size:35px}
+
+@keyframes twinkle {
+  from {opacity:.25;transform:rotate(0deg)}
+  to {opacity:.9;transform:rotate(20deg)}
+}
+
+.snake {
+  position:fixed;
+  width:100px;
+  height:340px;
+  top:35%;
+  pointer-events:none;
+  z-index:0;
+  opacity:.6;
+}
+
+.snake.left {left:-48px}
+.snake.right {right:-48px;transform:scaleX(-1)}
+
+.snake path {
+  fill:none;
+  stroke:url(#goldSnake);
+  stroke-width:13;
+  stroke-linecap:round;
+}
+
+/* HEADER */
+
+header {
+  height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid #ffffff15;
+  position:sticky;
+  top:0;
+  background:#1e1e1ef2;
+  backdrop-filter:blur(12px);
+  z-index:20;
+}
+
+.brand {
+  font-family:Anton,sans-serif;
+  font-size:29px;
+  letter-spacing:3px;
+}
+
+.brand span {color:var(--gold)}
+
+nav {
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+nav a {
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  transition:.2s;
+}
+
+nav a:hover {color:var(--gold)}
+
+.header-button {
+  border:1px solid var(--gold);
+  padding:11px 20px;
+  border-radius:30px;
+  color:var(--gold2);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+/* HERO */
+
+.hero {
+  min-height:540px;
+  padding:100px 20px 80px;
+  text-align:center;
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-logo {
+  color:var(--gold);
+  font-size:65px;
+  line-height:1;
+  margin-bottom:15px;
+  text-shadow:0 0 30px #c99a3540;
+}
+
+.hero h1 {
+  font-family:Anton,sans-serif;
+  font-size:clamp(55px,10vw,120px);
+  line-height:.95;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.hero h1 span {color:var(--gold)}
+
+.hero-subtitle {
+  margin-top:25px;
+  letter-spacing:5px;
+  font-size:12px;
+  font-weight:700;
+  color:#d8d1c8;
+}
+
+.hero-description {
+  max-width:520px;
+  margin:22px auto 35px;
+  color:#bdb7af;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.gold-button {
+  background:linear-gradient(120deg,#9c6b18,#f1d18b,#a77821);
+  color:#17120a;
+  border:none;
+  padding:17px 38px;
+  border-radius:40px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.gold-button:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 35px #c99a3550;
+}
+
+/* GENERAL SECTIONS */
+
+section {position:relative;z-index:1}
+
+.section-heading {
+  text-align:center;
+  padding:35px 20px 50px;
+}
+
+.section-heading h2 {
+  font-family:Anton,sans-serif;
+  font-size:clamp(38px,6vw,65px);
+  text-transform:uppercase;
+}
+
+.section-heading h2 span {color:var(--gold)}
+
+.section-heading p {
+  color:#aaa39a;
+  font-size:12px;
+  margin-top:12px;
+  letter-spacing:1px;
+}
+
+/* CITIES */
+
+#cities {
+  padding:60px 6% 100px;
+  background:#151515;
+}
+
+.city-grid {
+  max-width:1250px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.city-card {
+  background:#202020;
+  border:1px solid #ffffff1b;
+  border-radius:5px;
+  overflow:hidden;
+  transition:.3s;
+  cursor:pointer;
+  position:relative;
+}
+
+.city-card:hover {
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 15px 40px #0006;
+}
+
+.city-card.active {
+  border:2px solid var(--gold);
+}
+
+.city-image {
+  height:270px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(140deg,#292929,#8a6429);
+}
+
+.city-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.5s;
+}
+
+.city-card:hover img {transform:scale(1.06)}
+
+.city-image:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent,#000b);
+}
+
+.city-info {
+  padding:22px;
+  text-align:center;
+}
+
+.city-info h3 {
+  font-family:Anton,sans-serif;
+  font-size:34px;
+  text-transform:uppercase;
+}
+
+.city-info p {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold2);
+  margin-top:8px;
+}
+
+.city-info .city-artists {
+  margin-top:14px;
+  color:#bdb7af;
+  font-size:11px;
+  letter-spacing:0;
+  line-height:1.8;
+}
+
+/* ARTISTS */
+
+#artists {padding:80px 6% 100px}
+
+.artist-tabs {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:40px;
+}
+
+.artist-tab {
+  background:transparent;
+  border:1px solid #ffffff45;
+  border-radius:35px;
+  color:white;
+  padding:13px 23px;
+  font-family:Anton,sans-serif;
+  font-size:17px;
+  text-transform:uppercase;
+  transition:.2s;
+}
+
+.artist-tab.active,
+.artist-tab:hover {
+  background:var(--cream);
+  color:var(--black);
+  border-color:var(--cream);
+}
+
+.artist-layout {
+  max-width:1050px;
+  margin:auto;
+  display:grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap:35px;
+  align-items:start;
+}
+
+.artist-poster {
+  background:#111;
+  min-height:540px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #ffffff25;
+}
+
+.artist-poster img {
+  width:100%;
+  height:540px;
+  object-fit:cover;
+  display:block;
+}
+
+.artist-poster .poster-fallback {
+  min-height:540px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:linear-gradient(145deg,#27221a,#111);
+  text-align:center;
+  padding:20px;
+}
+
+.poster-fallback strong {
+  font-family:Anton,sans-serif;
+  font-size:45px;
+  color:var(--gold);
+}
+
+.poster-fallback span {
+  font-size:11px;
+  letter-spacing:3px;
+  margin-top:10px;
+}
+
+.artist-details {padding:10px 0}
+
+.city-label {
+  display:inline-block;
+  padding:10px 24px;
+  border:1px solid var(--cream);
+  border-radius:40px;
+  font-family:Anton,sans-serif;
+  font-size:17px;
+  margin-bottom:25px;
+}
+
+.artist-details h3 {
+  font-family:Anton,sans-serif;
+  font-size:clamp(38px,5vw,60px);
+  line-height:1;
+  text-transform:uppercase;
+}
+
+.artist-time {
+  color:var(--gold2);
+  font-family:Anton,sans-serif;
+  font-size:25px;
+  margin:12px 0 28px;
+}
+
+.track-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ffffff30;
+  padding-bottom:13px;
+  margin-bottom:15px;
+}
+
+.track-header strong {
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.counter {
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:800;
+}
+
+.search {
+  width:100%;
+  padding:14px 18px;
+  border:1px solid #ffffff35;
+  border-radius:30px;
+  background:#111;
+  color:white;
+  outline:none;
+  margin-bottom:15px;
+  font-size:12px;
+}
+
+.search:focus {border-color:var(--gold)}
+
+.track-list {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-height:330px;
+  overflow-y:auto;
+  padding-right:5px;
+}
+
+.track-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#292929;
+  padding:13px 15px;
+  border-radius:4px;
+  gap:10px;
+  transition:.2s;
+}
+
+.track-item:hover {background:#363129}
+
+.track-item label {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  cursor:pointer;
+  flex:1;
+  font-size:12px;
+  font-weight:600;
+}
+
+.track-item input {
+  accent-color:var(--gold);
+  width:17px;
+  height:17px;
+  cursor:pointer;
+}
+
+.track-duration {
+  color:#aaa;
+  font-size:10px;
+}
+
+.track-actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.small-button {
+  padding:12px 17px;
+  border-radius:30px;
+  border:1px solid #ffffff40;
+  background:transparent;
+  color:white;
+  font-size:10px;
+  font-weight:800;
+}
+
+.small-button:hover {
+  border-color:var(--gold);
+  color:var(--gold2);
+}
+
+/* PLAYLIST */
+
+#playlist {
+  background:#151515;
+  padding:80px 6% 100px;
+}
+
+.playlist-container {
+  max-width:1000px;
+  margin:auto;
+}
+
+.playlist-artist {
+  background:#202020;
+  border:1px solid #ffffff25;
+  padding:25px;
+  margin-bottom:20px;
+}
+
+.playlist-title {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+  border-bottom:1px solid #ffffff25;
+  padding-bottom:15px;
+  margin-bottom:18px;
+}
+
+.playlist-title h3 {
+  font-family:Anton,sans-serif;
+  font-size:25px;
+}
+
+.playlist-title span {
+  color:var(--gold2);
+  font-size:11px;
+  font-weight:800;
+}
+
+.playlist-empty {
+  color:#8c8881;
+  font-size:12px;
+}
+
+.selected-track {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:#292929;
+  padding:12px;
+  margin-top:8px;
+  border-radius:4px;
+  font-size:12px;
+}
+
+.selected-track.dragging {opacity:.4}
+
+.selected-track.drag-over {border:1px dashed var(--gold)}
+
+.track-name {flex:1}
+
+.track-number {
+  color:var(--gold);
+  font-weight:900;
+  width:20px;
+}
+
+.reorder-buttons {display:flex;gap:5px}
+
+.reorder-buttons button,
+.remove-track {
+  border:1px solid #ffffff35;
+  background:transparent;
+  color:white;
+  border-radius:4px;
+  padding:6px 9px;
+  font-size:11px;
+}
+
+.remove-track:hover {color:#ff7777;border-color:#ff7777}
+
+.reorder-buttons button:hover {border-color:var(--gold)}
+
+.summary-button {
+  display:block;
+  margin:40px auto 0;
+}
+
+/* SUMMARY */
+
+#summary {
+  padding:90px 6%;
+  text-align:center;
+}
+
+.summary-box {
+  max-width:850px;
+  margin:30px auto;
+  border:1px solid var(--gold);
+  padding:35px;
+  background:#171717;
+  text-align:left;
+}
+
+.summary-box h3 {
+  font-family:Anton,sans-serif;
+  font-size:30px;
+  color:var(--gold2);
+  margin-bottom:20px;
+}
+
+.summary-line {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:12px 0;
+  border-bottom:1px solid #ffffff20;
+  font-size:12px;
+}
+
+.summary-line span:last-child {color:var(--gold2)}
+
+.summary-total {
+  text-align:center;
+  margin-top:25px;
+  font-family:Anton,sans-serif;
+  font-size:24px;
+}
+
+.copy-button {
+  display:block;
+  margin:25px auto 0;
+}
+
+/* FOOTER */
+
+footer {
+  padding:55px 20px;
+  border-top:1px solid #ffffff20;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+
+.footer-logo {
+  font-family:Anton,sans-serif;
+  font-size:45px;
+  color:var(--gold);
+  letter-spacing:5px;
+}
+
+footer p {
+  font-size:10px;
+  letter-spacing:3px;
+  color:#aaa;
+  margin-top:12px;
+}
+
+footer .copyright {
+  margin-top:35px;
+  color:#777;
+  font-size:9px;
+  letter-spacing:1px;
+}
+
+/* NOTIFICATIONS */
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--cream);
+  color:var(--black);
+  padding:15px 25px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:800;
+  z-index:100;
+  transition:.3s;
+  box-shadow:0 5px 25px #0008;
+}
+
+.toast.show {transform:translateX(-50%) translateY(0)}
+
+@media(max-width:850px) {
+  .city-grid {grid-template-columns:repeat(2,1fr)}
+  .artist-layout {grid-template-columns:1fr}
+  .artist-poster img {height:500px}
+  .artist-poster {min-height:500px}
+  .artist-poster .poster-fallback {min-height:500px}
+}
+
+@media(max-width:600px) {
+  header {height:70px;padding:0 5%}
+  .brand {font-size:23px}
+  nav {gap:12px}
+  nav a {font-size:9px}
+  .header-button {display:none}
+  .hero {padding:90px 20px}
+  .city-grid {grid-template-columns:1fr}
+  .city-image {height:300px}
+  #cities,#artists,#playlist {padding-left:5%;padding-right:5%}
+  .artist-poster img {height:430px}
+  .artist-poster {min-height:430px}
+  .artist-poster .poster-fallback {min-height:430px}
+  .playlist-title h3 {font-size:20px}
+  .summary-box {padding:20px}
+  .star {font-size:40px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="star one">✧</div>
+<div class="star two">✧</div>
+<div class="star three">✦</div>
+
+<!-- SERPENTS DECORATIFS -->
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<linearGradient id="goldSnake">
+<stop offset="0%" stop-color="#d2a044"/>
+<stop offset="50%" stop-color="#fff2d1"/>
+<stop offset="100%" stop-color="#a97924"/>
+</linearGradient>
+</defs>
+</svg>
+
+<svg class="snake left" viewBox="0 0 100 340">
+<path d="M80 0 C10 50 100 100 40 150 S100 260 20 340"/>
+</svg>
+<svg class="snake right" viewBox="0 0 100 340">
+<path d="M80 0 C10 50 100 100 40 150 S100 260 20 340"/>
+</svg>
+
+<header>
+  <a href="#" class="brand">D<span>✦</span> DESTINY</a>
+  <nav>
+    <a href="#cities">VILLES</a>
+    <a href="#artists">ARTISTES</a>
+    <a href="#playlist">PLAYLIST</a>
+  </nav>
+  <a href="#summary" class="header-button">MA PROGRAMMATION ↗</a>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-logo">D</div>
+  <h1>DESTINY <span>ÉVÉNEMENT</span></h1>
+  <div class="hero-subtitle">CONTROL YOUR DESTINY</div>
+  <p class="hero-description">
+    Six villes. Douze artistes. Une expérience musicale unique.
+    Compose ta programmation et choisis les morceaux qui feront
+    vibrer ton événement DESTINY.
+  </p>
+  <button class="gold-button" onclick="document.querySelector('#cities').scrollIntoView()">
+    DÉCOUVRIR LES VILLES ↓
+  </button>
+</section>
+
+<section id="cities">
+  <div class="section-heading">
+    <h2>CHOISIS TA <span>VILLE</span></h2>
+    <p>DESTINY TOUR — SIX DESTINATIONS, UNE EXPÉRIENCE.</p>
+  </div>
+
+  <div class="city-grid" id="cityGrid"></div>
+</section>
+
+<section id="artists">
+  <div class="section-heading">
+    <h2>LA <span>PROGRAMMATION</span></h2>
+    <p>CHOISIS TES TITRES PRÉFÉRÉS — 10 MAXIMUM PAR ARTISTE.</p>
+  </div>
+
+  <div class="artist-tabs" id="artistTabs"></div>
+
+  <div class="artist-layout">
+    <div class="artist-poster" id="artistPoster"></div>
+
+    <div class="artist-details">
+      <div class="city-label" id="artistCity">VILLE</div>
+      <h3 id="artistName">ARTISTE</h3>
+      <div class="artist-time" id="artistTime">21H00</div>
+
+      <div class="track-header">
+        <strong>CATALOGUE MUSICAL</strong>
+        <span class="counter" id="counter">0 / 10</span>
+      </div>
+
+      <input
+        class="search"
+        type="search"
+        id="trackSearch"
+        placeholder="Rechercher un titre..."
+        oninput="renderTracks()"
+      >
+
+      <div class="track-list" id="trackList"></div>
+
+      <div class="track-actions">
+        <button class="small-button" onclick="clearArtist()">EFFACER LA SÉLECTION</button>
+        <button class="small-button" onclick="goToPlaylist()">VOIR MA PLAYLIST ↓</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="playlist">
+  <div class="section-heading">
+    <h2>MA <span>PLAYLIST</span></h2>
+    <p>ORGANISE TES TITRES DANS L'ORDRE DE TON CHOIX.</p>
+  </div>
+
+  <div class="playlist-container" id="playlistContainer"></div>
+
+  <button class="gold-button summary-button"
+    onclick="document.querySelector('#summary').scrollIntoView()">
+    VOIR LE RÉCAPITULATIF →
+  </button>
+</section>
+
+<section id="summary">
+  <div class="section-heading">
+    <h2>TON <span>DESTINY</span></h2>
+    <p>TON EXPÉRIENCE MUSICALE, TON CHOIX.</p>
+  </div>
+
+  <div class="summary-box" id="summaryBox"></div>
+
+  <button class="gold-button copy-button" onclick="copySummary()">
+    COPIER MA PROGRAMMATION
+  </button>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">D</div>
+  <div class="brand">DESTINY</div>
+  <p>CONTROL YOUR DESTINY</p>
+  <div class="copyright">© 2026 DESTINY — ALL RIGHTS RESERVED</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* =====================================
+   DONNÉES DU DESTINY TOUR
+===================================== */
+
+const cities = [
+{
+  name:"ROME",
+  artists:["Lady Gaga","Billie Eilish"],
+  image:"assets/posters/rome.jpg"
+},
+{
+  name:"MUNICH",
+  artists:["Taylor Swift","The Weeknd"],
+  image:"assets/posters/munich.jpg"
+},
+{
+  name:"LONDRES",
+  artists:["Dua Lipa","Adele"],
+  image:"assets/posters/londres.jpg"
+},
+{
+  name:"MARSEILLE",
+  artists:["Jul","David Guetta"],
+  image:"assets/posters/marseille.jpg"
+},
+{
+  name:"PARIS",
+  artists:["DJ Snake","Aya Nakamura"],
+  image:"assets/posters/paris.jpg"
+},
+{
+  name:"MADRID",
+  artists:["Shakira","Bad Bunny"],
+  image:"assets/posters/madrid.jpg"
+}
+];
+
+/* CATALOGUE MUSICAL */
+
+const artists = {
+
+"Lady Gaga":{
+city:"ROME",time:"21H00",
+poster:"assets/posters/rome-lady-gaga.jpg",
+tracks:[
+"Poker Face","Bad Romance","Just Dance",
+"Shallow","Born This Way","Alejandro",
+"Telephone","Rain on Me","Paparazzi","Abracadabra"
+]},
+
+"Billie Eilish":{
+city:"ROME",time:"21H30",
+poster:"assets/posters/rome-billie-eilish.jpg",
+tracks:[
+"Bad Guy","Lovely","Birds of a Feather",
+"What Was I Made For?","Ocean Eyes",
+"Everything I Wanted","Happier Than Ever",
+"Therefore I Am","Lunch","Bury a Friend"
+]},
+
+"Taylor Swift":{
+city:"MUNICH",time:"21H30",
+poster:"assets/posters/munich-taylor-swift.jpg",
+tracks:[
+"Shake It Off","Blank Space","Cruel Summer",
+"Anti-Hero","Love Story","Style",
+"Wildest Dreams","Fortnight","Karma","You Belong With Me"
+]},
+
+"The Weeknd":{
+city:"MUNICH",time:"21H00",
+poster:"assets/posters/munich-the-weeknd.jpg",
+tracks:[
+"Blinding Lights","Starboy","The Hills",
+"Save Your Tears","Can't Feel My Face",
+"Die For You","Popular","Call Out My Name",
+"Take My Breath","In Your Eyes"
+]},
+
+"Dua Lipa":{
+city:"LONDRES",time:"21H30",
+poster:"assets/posters/londres-dua-lipa.jpg",
+tracks:[
+"Levitating","Don't Start Now","New Rules",
+"Physical","Houdini","Training Season",
+"One Kiss","Dance The Night","IDGAF","Break My Heart"
+]},
+
+"Adele":{
+city:"LONDRES",time:"21H00",
+poster:"assets/posters/londres-adele.jpg",
+tracks:[
+"Hello","Someone Like You","Rolling in the Deep",
+"Easy On Me","Set Fire to the Rain",
+"Skyfall","When We Were Young",
+"Send My Love","Rumour Has It","Oh My God"
+]},
+
+"Jul":{
+city:"MARSEILLE",time:"21H30",
+poster:"assets/posters/marseille-jul.jpg",
+tracks:[
+"Tchikita","J'oublie tout","Bande organisée",
+"Alors la zone","Wesh alors","La zone en personne",
+"Ma jolie","Sousou","Toto et Ninetta","J'ai tout su"
+]},
+
+"David Guetta":{
+city:"MARSEILLE",time:"21H00",
+poster:"assets/posters/marseille-david-guetta.jpg",
+tracks:[
+"Titanium","I'm Good (Blue)","Memories",
+"When Love Takes Over","Play Hard",
+"Without You","Sexy Bitch","Hey Mama",
+"Love Is Gone","I'm the One"
+]},
+
+"DJ Snake":{
+city:"PARIS",time:"21H30",
+poster:"assets/posters/paris-dj-snake.jpg",
+tracks:[
+"Turn Down for What","Lean On","Taki Taki",
+"Let Me Love You","Middle","Loco Contigo",
+"Magenta Riddim","Disco Maghreb",
+"U Are My High","SG"
+]},
+
+"Aya Nakamura":{
+city:"PARIS",time:"21H00",
+poster:"assets/posters/paris-aya-nakamura.jpg",
+tracks:[
+"Djadja","Copines","Pookie",
+"Jolie nana","Baby","Comportement",
+"Hypé","Dégaine","40%","Brisé"
+]},
+
+"Shakira":{
+city:"MADRID",time:"21H30",
+poster:"assets/posters/madrid-shakira.jpg",
+tracks:[
+"Hips Don't Lie","Waka Waka","Whenever, Wherever",
+"She Wolf","Chantaje","La Tortura",
+"BZRP Music Sessions #53","La La La",
+"Beautiful Liar","Underneath Your Clothes"
+]},
+
+"Bad Bunny":{
+city:"MADRID",time:"21H00",
+poster:"assets/posters/madrid-bad-bunny.jpg",
+tracks:[
+"Tití Me Preguntó","Me Porto Bonito","DÁKITI",
+"Callaíta","Moscow Mule","Ojitos Lindos",
+"BAILE INoLVIDABLE","MONACO",
+"WHERE SHE GOES","DtMF"
+]}
+};
+
+/* =====================================
+   SAUVEGARDE
+===================================== */
+
+let selectedCity = "ROME";
+let currentArtist = "Lady Gaga";
+
+let selections = {};
+
+try {
+  selections = JSON.parse(
+    localStorage.getItem("destiny-playlist")
+  ) || {};
+} catch(e) {
+  selections = {};
+}
+
+Object.keys(artists).forEach(name=>{
+  if(!Array.isArray(selections[name])) selections[name]=[];
+
+  selections[name] = selections[name]
+    .filter(t=>artists[name].tracks.includes(t))
+    .slice(0,10);
+});
+
+function save() {
+  localStorage.setItem(
+    "destiny-playlist",
+    JSON.stringify(selections)
+  );
+}
+
+/* =====================================
+   AFFICHAGE DES VILLES
+===================================== */
+
+function renderCities() {
+
+  const grid=document.getElementById("cityGrid");
+
+  grid.innerHTML=cities.map(city=>`
+    <article class="city-card ${selectedCity===city.name?"active":""}"
+      onclick="selectCity('${city.name}')">
+
+      <div class="city-image">
+        <img src="${city.image}" alt="${city.name}"
+          onerror="this.style.display='none'">
+      </div>
+
+      <div class="city-info">
+        <h3>${city.name}</h3>
+        <p>DESTINY ÉVÉNEMENT</p>
+        <div class="city-artists">
+          ${city.artists.join(" ✦ ")}
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function selectCity(cityName) {
+  selectedCity=cityName;
+
+  const city=cities.find(c=>c.name===cityName);
+  currentArtist=city.artists[0];
+
+  renderCities();
+  renderTabs();
+  renderArtist();
+
+  document.querySelector("#artists").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* =====================================
+   AFFICHAGE DES ARTISTES
+===================================== */
+
+function renderTabs() {
+
+  const city=cities.find(c=>c.name===selectedCity);
+
+  document.getElementById("artistTabs").innerHTML=
+    city.artists.map(name=>`
+      <button class="artist-tab ${currentArtist===name?"active":""}"
+        onclick="selectArtist('${name}')">
+        ${name}
+      </button>
+    `).join("");
+}
+
+function selectArtist(name) {
+  currentArtist=name;
+  document.getElementById("trackSearch").value="";
+  renderTabs();
+  renderArtist();
+}
+
+function renderArtist() {
+
+  const artist=artists[currentArtist];
+
+  document.getElementById("artistCity").textContent=artist.city;
+  document.getElementById("artistName").textContent=currentArtist;
+  document.getElementById("artistTime").textContent=artist.time;
+
+  const poster=document.getElementById("artistPoster");
+
+  poster.innerHTML=`
+    <img src="${artist.poster}"
+      alt="${currentArtist}"
+      onerror="
+        this.style.display='none';
+        this.nextElementSibling.style.display='flex';
+      ">
+    <div class="poster-fallback" style="display:none">
+      <strong>${currentArtist}</strong>
+      <span>DESTINY ÉVÉNEMENT</span>
+    </div>
+  `;
+
+  renderTracks();
+}
+
+/* =====================================
+   CATALOGUE MUSICAL
+===================================== */
+
+function renderTracks() {
+
+  const artist=artists[currentArtist];
+  const selected=selections[currentArtist];
+
+  const query=document.getElementById("trackSearch")
+    .value.toLowerCase();
+
+  document.getElementById("counter").textContent=
+    selected.length+" / 10";
+
+  const filtered=artist.tracks.filter(track=>
+    track.toLowerCase().includes(query)
+  );
+
+  document.getElementById("trackList").innerHTML=
+    filtered.map((track,index)=>`
+      <div class="track-item">
+        <label>
+          <input type="checkbox"
+            ${selected.includes(track)?"checked":""}
+            onchange="toggleTrack('${encodeURIComponent(track)}',this.checked)">
+          ${track}
+        </label>
+        <span class="track-duration">
+          ${index%2===0?"03:24":"03:42"}
+        </span>
+      </div>
+    `).join("") || `
+      <p class="playlist-empty">Aucun titre trouvé.</p>
+    `;
+}
+
+function toggleTrack(encodedTrack,checked) {
+
+  const track=decodeURIComponent(encodedTrack);
+  const list=selections[currentArtist];
+
+  if(checked) {
+
+    if(list.length>=10) {
+      showToast("Maximum 10 titres par artiste !");
+      renderTracks();
+      return;
+    }
+
+    if(!list.includes(track)) list.push(track);
+
+  } else {
+    selections[currentArtist]=list.filter(t=>t!==track);
+  }
+
+  save();
+  renderTracks();
+  renderPlaylist();
+  renderSummary();
+}
+
+function clearArtist() {
+  selections[currentArtist]=[];
+  save();
+  renderTracks();
+  renderPlaylist();
+  renderSummary();
+  showToast("Sélection effacée.");
+}
+
+/* =====================================
+   PLAYLIST ET RÉORGANISATION
+===================================== */
+
+function renderPlaylist() {
+
+  const container=document.getElementById("playlistContainer");
+
+  container.innerHTML=Object.keys(artists).map(name=>{
+
+    const tracks=selections[name];
+
+    if(!tracks.length) return "";
+
+    return `
+      <div class="playlist-artist">
+        <div class="playlist-title">
+          <h3>${name}</h3>
+          <span>${artists[name].city} — ${tracks.length}/10</span>
+        </div>
+
+        ${tracks.map((track,index)=>`
+          <div class="selected-track"
+            draggable="true"
+            data-artist="${name}"
+            data-index="${index}"
+            ondragstart="dragStart(event)"
+            ondragover="dragOver(event)"
+            ondragleave="dragLeave(event)"
+            ondrop="dropTrack(event)"
+            ondragend="dragEnd(event)">
+
+            <span class="track-number">${index+1}</span>
+            <span class="track-name">${track}</span>
+
+            <div class="reorder-buttons">
+              <button onclick="moveTrack('${name}',${index},-1)"
+                aria-label="Monter">↑</button>
+              <button onclick="moveTrack('${name}',${index},1)"
+                aria-label="Descendre">↓</button>
+              <button class="remove-track"
+                onclick="removeTrack('${name}',${index})">×</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }).join("") || `
+    <p class="playlist-empty" style="text-align:center;padding:30px">
+      Tu n'as pas encore sélectionné de chansons.
+    </p>
+  `;
+}
+
+function moveTrack(name,index,direction) {
+
+  const list=selections[name];
+  const next=index+direction;
+
+  if(next<0 || next>=list.length) return;
+
+  [list[index],list[next]]=[list[next],list[index]];
+
+  save();
+  renderPlaylist();
+  renderSummary();
+}
+
+function removeTrack(name,index) {
+  selections[name].splice(index,1);
+  save();
+  renderPlaylist();
+  renderSummary();
+
+  if(currentArtist===name) renderTracks();
+}
+
+let draggedIndex=null;
+let draggedArtist=null;
+
+function dragStart(event) {
+  draggedIndex=Number(event.currentTarget.dataset.index);
+  draggedArtist=event.currentTarget.dataset.artist;
+  event.currentTarget.classList.add("dragging");
+  event.dataTransfer.effectAllowed="move";
+}
+
+function dragOver(event) {
+  event.preventDefault();
+  event.currentTarget.classList.add("drag-over");
+}
+
+function dragLeave(event) {
+  event.currentTarget.classList.remove("drag-over");
+}
+
+function dragEnd(event) {
+  event.currentTarget.classList.remove("dragging");
+  document.querySelectorAll(".selected-track")
+    .forEach(el=>el.classList.remove("drag-over"));
+}
+
+function dropTrack(event) {
+
+  event.preventDefault();
+
+  const target=event.currentTarget;
+  const targetArtist=target.dataset.artist;
+  const targetIndex=Number(target.dataset.index);
+
+  if(draggedArtist!==targetArtist || draggedIndex===null) return;
+
+  const list=selections[targetArtist];
+  const [item]=list.splice(draggedIndex,1);
+
+  list.splice(targetIndex,0,item);
+
+  draggedIndex=null;
+  draggedArtist=null;
+
+  save();
+  renderPlaylist();
+  renderSummary();
+}
+
+function goToPlaylist() {
+  document.querySelector("#playlist").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+/* =====================================
+   RÉCAPITULATIF
+===================================== */
+
+function renderSummary() {
+
+  const box=document.getElementById("summaryBox");
+
+  let total=0;
+  let html=`
+    <h3>DESTINY — TA PROGRAMMATION</h3>
+  `;
+
+  Object.keys(artists).forEach(name=>{
+
+    const tracks=selections[name];
+
+    if(!tracks.length) return;
+
+    total+=tracks.length;
+
+    html+=`
+      <div class="summary-line">
+        <strong>${artists[name].city} — ${name}</strong>
+        <span>${tracks.length} TITRES</span>
+      </div>
+      <div style="color:#aaa;font-size:11px;line-height:2;padding:8px 0 15px">
+        ${tracks.map((t,i)=>(i+1)+". "+t).join("<br>")}
+      </div>
+    `;
+  });
+
+  if(total===0) {
+    html+=`
+      <p style="color:#aaa;font-size:12px">
+        Sélectionne tes premières chansons pour créer ta programmation.
+      </p>
+    `;
+  }
+
+  html+=`
+    <div class="summary-total">
+      ${total} TITRE${total>1?"S":""} SÉLECTIONNÉ${total>1?"S":""}
+    </div>
+  `;
+
+  box.innerHTML=html;
+}
+
+function copySummary() {
+
+  let text="DESTINY ÉVÉNEMENT\n\n";
+
+  Object.keys(artists).forEach(name=>{
+
+    const tracks=selections[name];
+
+    if(!tracks.length) return;
+
+    text+=artists[name].city+" — "+name+
+      " ("+artists[name].time+")\n";
+
+    tracks.forEach((track,i)=>{
+      text+=(i+1)+". "+track+"\n";
+    });
+
+    text+="\n";
+  });
+
+  if(text==="DESTINY ÉVÉNEMENT\n\n") {
+    showToast("Sélectionne d'abord des chansons !");
+    return;
+  }
+
+  if(navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(()=>showToast("Programmation copiée !"))
+      .catch(()=>showToast("Copie non disponible."));
+  } else {
+    const area=document.createElement("textarea");
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    showToast("Programmation copiée !");
+  }
+}
+
+/* =====================================
+   NOTIFICATIONS
+===================================== */
+
+let toastTimer;
+
+function showToast(message) {
+
+  const toast=document.getElementById("toast");
+
+  toast.textContent=message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer=setTimeout(()=>{
+    toast.classList.remove("show");
+  },2500);
+}
+
+/* =====================================
+   INITIALISATION
+===================================== */
+
+renderCities();
+renderTabs();
+renderArtist();
+renderPlaylist();
+renderSummary();
+
+</script>
+
+</body>
+</html>

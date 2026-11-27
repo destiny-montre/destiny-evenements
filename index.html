@@ -11,8 +11,8 @@
 
 <style>
 :root{
- --black:#1e1e1e;--panel:#292725;--white:#fffdf9;
- --cream:#f5eee5;--gold:#c99a35;--gold2:#f3d58c;--grey:#aaa39a;
+ --black:#1e1e1e;--panel:#292725;--cream:#f5eee5;
+ --gold:#c99a35;--gold2:#f3d58c;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -81,7 +81,6 @@ p{color:#c5beb7;line-height:1.8}
 }
 .poster-fallback strong{font:45px Anton;color:var(--gold)}
 .poster-fallback span{margin-top:8px;letter-spacing:3px;font-size:10px;color:var(--cream)}
-.city-image .poster-fallback strong{font-size:38px}
 .artist-details{padding:10px 0}
 .city-label{
  display:inline-block;border:1px solid var(--cream);border-radius:40px;
@@ -187,10 +186,14 @@ footer{text-align:center;padding:50px 15px;border-top:1px solid #ffffff20;color:
   <div class="eyebrow">DESTINY WORLD TOUR</div>
   <h1>DESTINY<br><span>ÉVÉNEMENT</span></h1>
   <div class="hero-subtitle">YOUR MUSIC. YOUR ORDER. YOUR SHOW.</div>
-  <p class="hero-description">Six villes. Douze artistes. Une expérience musicale unique.
-  Choisis tes chansons préférées et construis l'ordre de ton concert idéal.</p>
+  <p class="hero-description">
+   Six villes. Douze artistes. Une expérience musicale unique.
+   Choisis tes chansons préférées et construis l'ordre de ton concert idéal.
+  </p>
   <button class="btn gold" onclick="goCities()">CHOISIR MON CONCERT →</button>
-  <p style="font-size:10px;letter-spacing:3px;margin-top:45px;color:#c99a35">6 VILLES · 12 ARTISTES · 300 TITRES</p>
+  <p style="font-size:10px;letter-spacing:3px;margin-top:45px;color:#c99a35">
+   6 VILLES · 12 ARTISTES · 300 TITRES
+  </p>
  </div>
 </section>
 
@@ -204,7 +207,9 @@ footer{text-align:center;padding:50px 15px;border-top:1px solid #ffffff20;color:
 </section>
 
 <section id="concert" class="hidden">
- <div class="actions"><button class="btn outline small" onclick="goCities()">← RETOUR AUX VILLES</button></div>
+ <div class="actions">
+  <button class="btn outline small" onclick="goCities()">← RETOUR AUX VILLES</button>
+ </div>
  <div class="section-heading">
   <div class="eyebrow" id="country"></div>
   <h2 id="cityTitle"></h2>
@@ -255,7 +260,9 @@ footer{text-align:center;padding:50px 15px;border-top:1px solid #ffffff20;color:
   <button class="btn outline" onclick="shareSetlist()">PARTAGER</button>
   <button class="btn outline" onclick="goPlaylist()">MODIFIER</button>
  </div>
- <p style="font-size:10px;text-align:center;margin-top:25px">Programmation proposée par les participants, non officielle.</p>
+ <p style="font-size:10px;text-align:center;margin-top:25px">
+  Programmation proposée par les participants, non officielle.
+ </p>
 </section>
 </main>
 
@@ -265,351 +272,511 @@ footer{text-align:center;padding:50px 15px;border-top:1px solid #ffffff20;color:
  CONTROL YOUR DESTINY
  <p style="margin-top:25px">DESTINY ÉVÉNEMENT © 2026</p>
 </footer>
+
 <div class="toast" id="toast"></div>
 
 <script>
-/* VILLES */
+/* IMAGES : TOUS LES PNG SONT A LA RACINE DU DEPOT */
+
 const cities=[
- {name:"PARIS",flag:"🇫🇷",country:"FRANCE",image:"assets/cities/paris.png",artists:["Aya Nakamura","DJ Snake"]},
- {name:"MARSEILLE",flag:"🇫🇷",country:"FRANCE",image:"assets/cities/marseille.png",artists:["Jul","David Guetta"]},
- {name:"LONDRES",flag:"🇬🇧",country:"ROYAUME-UNI",image:"assets/cities/londres.png",artists:["Adele","Dua Lipa"]},
- {name:"ROME",flag:"🇮🇹",country:"ITALIE",image:"assets/cities/rome.png",artists:["Lady Gaga","Billie Eilish"]},
- {name:"MADRID",flag:"🇪🇸",country:"ESPAGNE",image:"assets/cities/madrid.png",artists:["Shakira","Bad Bunny"]},
- {name:"MUNICH",flag:"🇩🇪",country:"ALLEMAGNE",image:"assets/cities/munich.png",artists:["The Weeknd","Taylor Swift"]}
+ {name:"PARIS",flag:"🇫🇷",country:"FRANCE",image:"paris.png",artists:["Aya Nakamura","DJ Snake"]},
+ {name:"MARSEILLE",flag:"🇫🇷",country:"FRANCE",image:"marseille.png",artists:["Jul","David Guetta"]},
+ {name:"LONDRES",flag:"🇬🇧",country:"ROYAUME-UNI",image:"londres.png",artists:["Adele","Dua Lipa"]},
+ {name:"ROME",flag:"🇮🇹",country:"ITALIE",image:"rome.png",artists:["Lady Gaga","Billie Eilish"]},
+ {name:"MADRID",flag:"🇪🇸",country:"ESPAGNE",image:"madrid.png",artists:["Shakira","Bad Bunny"]},
+ {name:"MUNICH",flag:"🇩🇪",country:"ALLEMAGNE",image:"munich.png",artists:["The Weeknd","Taylor Swift"]}
 ];
 
 /* 25 CHANSONS PAR ARTISTE */
+
 const artists={
 "Aya Nakamura":{
- city:"PARIS",time:"21H00",poster:"assets/posters/aya-nakamura.png",
+ city:"PARIS",time:"21H00",poster:"aya-nakamura.png",
  tracks:["Djadja","Pookie","Copines","Jolie nana","Dégaine","Baby","Hypé","Comportement","40%","SMS","La dot","Bobo","Fly","Sucette","Gang","Brisé","J'ai mal","Plus jamais","Soldat","Love d'un voyou","Daddy","Le passé","Tchop","Doudou","Chimiyé"]
 },
 "DJ Snake":{
- city:"PARIS",time:"21H30",poster:"assets/posters/dj-snake.png",
+ city:"PARIS",time:"21H30",poster:"dj-snake.png",
  tracks:["Turn Down for What","Taki Taki","Lean On","Let Me Love You","Middle","Loco Contigo","Magenta Riddim","You Know You Like It","Disco Maghreb","SG","Bird Machine","Propaganda","Ocho Cinco","A Different Way","Enzo","Run It","Westside Story","Made in France","The Half","U Are My High","Frequency 75","Paris","Talk","Guddi Riddim","Get Low"]
 },
 "Jul":{
- city:"MARSEILLE",time:"21H00",poster:"assets/posters/jul.png",
+ city:"MARSEILLE",time:"21H00",poster:"jul.png",
  tracks:["Tchikita","Wesh alors","J'oublie tout","Bande organisée","La zone en personne","Ma jolie","Toto et Ninetta","Dans ma paranoïa","J'ai tout su","Avant la douane","JCVD","C'est pas des LOL","Alors la zone","La fusée","Sousou","La machine","Moulaga","Folies","Le classico","Mon bijou","J'ai pas que ça à faire","MTP","La street","C'est réel","Au quartier"]
 },
 "David Guetta":{
- city:"MARSEILLE",time:"21H30",poster:"assets/posters/david-guetta.png",
+ city:"MARSEILLE",time:"21H30",poster:"david-guetta.png",
  tracks:["Titanium","I'm Good (Blue)","Memories","When Love Takes Over","Play Hard","Without You","Sexy Bitch","Love Is Gone","The World Is Mine","Baby Don't Hurt Me","Hey Mama","Dangerous","Lovers on the Sun","Turn Me On","Shot Me Down","Bad","Flames","2U","Don't You Worry","I Gotta Feeling","Just a Little More Love","Love Don't Let Me Go","Where Them Girls At","Crazy What Love Can Do","Forever Young"]
 },
 "Adele":{
- city:"LONDRES",time:"21H00",poster:"assets/posters/adele.png",
+ city:"LONDRES",time:"21H00",poster:"adele.png",
  tracks:["Hello","Rolling in the Deep","Someone Like You","Set Fire to the Rain","Easy on Me","Skyfall","When We Were Young","Send My Love","Oh My God","Rumour Has It","Make You Feel My Love","Chasing Pavements","Hometown Glory","Turning Tables","All I Ask","Water Under the Bridge","Love in the Dark","I Drink Wine","To Be Loved","My Little Love","Hold On","Remedy","Million Years Ago","Sweetest Devotion","Can I Get It"]
 },
 "Dua Lipa":{
- city:"LONDRES",time:"21H30",poster:"assets/posters/dua-lipa.png",
+ city:"LONDRES",time:"21H30",poster:"dua-lipa.png",
  tracks:["New Rules","Levitating","Don't Start Now","Physical","Houdini","Dance The Night","One Kiss","IDGAF","Training Season","Break My Heart","Be the One","Hotter Than Hell","Blow Your Mind","Scared to Be Lonely","Electricity","Kiss and Make Up","Hallucinate","Love Again","We're Good","Fever","Potion","Illusion","End of an Era","These Walls","Future Nostalgia"]
 },
 "Lady Gaga":{
- city:"ROME",time:"21H00",poster:"assets/posters/lady-gaga.png",
+ city:"ROME",time:"21H00",poster:"lady-gaga.png",
  tracks:["Bad Romance","Poker Face","Just Dance","Paparazzi","Born This Way","Shallow","Alejandro","Telephone","Rain on Me","Abracadabra","Judas","Applause","The Edge of Glory","Million Reasons","Bloody Mary","LoveGame","Marry the Night","Perfect Illusion","Stupid Love","911","Always Remember Us This Way","Disease","The Cure","G.U.Y.","Scheiße"]
 },
 "Billie Eilish":{
- city:"ROME",time:"21H30",poster:"assets/posters/billie-eilish.png",
+ city:"ROME",time:"21H30",poster:"billie-eilish.png",
  tracks:["Bad Guy","Lovely","Ocean Eyes","Birds of a Feather","Happier Than Ever","Everything I Wanted","Lunch","What Was I Made For?","Therefore I Am","Wildflower","Bury a Friend","When the Party's Over","Idontwannabeyouanymore","Bellyache","My Future","Your Power","NDA","Lost Cause","TV","Male Fantasy","Chihiro","Blue","No Time to Die","You Should See Me in a Crown","Copycat"]
 },
 "Shakira":{
- city:"MADRID",time:"21H00",poster:"assets/posters/shakira.png",
+ city:"MADRID",time:"21H00",poster:"shakira.png",
  tracks:["Hips Don't Lie","Waka Waka","Whenever, Wherever","Chantaje","La Tortura","BZRP Music Sessions #53","She Wolf","La Bicicleta","TQG","Loca","Underneath Your Clothes","Objection","Beautiful Liar","Can't Remember to Forget You","Try Everything","Copa Vacía","Monotonía","Pies Descalzos","Inevitable","Ojos Así","Suerte","Te Felicito","Acróstico","Soltera","Don't Wait Up"]
 },
 "Bad Bunny":{
- city:"MADRID",time:"21H30",poster:"assets/posters/bad-bunny.png",
+ city:"MADRID",time:"21H30",poster:"bad-bunny.png",
  tracks:["Tití Me Preguntó","Me Porto Bonito","Moscow Mule","Dakiti","Callaíta","Yonaguni","Ojitos Lindos","Efecto","MONACO","BAILE INoLVIDABLE","Safaera","La Canción","Vete","Si Veo a Tu Mamá","Un Verano Sin Ti","Neverita","Andrea","Después de la Playa","WHERE SHE GOES","MIA","I Like It","Booker T","NUEVAYoL","DtMF","Efecto"]
 },
 "The Weeknd":{
- city:"MUNICH",time:"21H00",poster:"assets/posters/the-weeknd.png",
+ city:"MUNICH",time:"21H00",poster:"the-weeknd.png",
  tracks:["Blinding Lights","Starboy","The Hills","Save Your Tears","Can't Feel My Face","Die For You","Call Out My Name","I Feel It Coming","Take My Breath","Earned It","Often","The Morning","Heartless","In Your Eyes","After Hours","Sacrifice","Out of Time","Creepin'","Popular","Is There Someone Else?","Less Than Zero","Reminder","Party Monster","Wicked Games","Timeless"]
 },
 "Taylor Swift":{
- city:"MUNICH",time:"21H30",poster:"assets/posters/taylor-swift.png",
+ city:"MUNICH",time:"21H30",poster:"taylor-swift.png",
  tracks:["Shake It Off","Blank Space","Cruel Summer","Anti-Hero","Love Story","You Belong With Me","Style","Enchanted","Wildest Dreams","Fortnight","Look What You Made Me Do","Delicate","Cardigan","August","Lover","Karma","Ready for It?","22","All Too Well","The Man","I Can Do It With a Broken Heart","Lavender Haze","Bad Blood","Willow","You're on Your Own, Kid"]
 }
 };
 
-/* SAUVEGARDE */
-let cityIndex=0,artistIndex=0,selections={};
-try{selections=JSON.parse(localStorage.getItem("destiny-playlist"))||{};}catch(e){selections={};}
+/* SAUVEGARDE DES CHOIX */
+
+let cityIndex=0;
+let artistIndex=0;
+let selections={};
+
+try{
+ selections=JSON.parse(localStorage.getItem("destiny-playlist"))||{};
+}catch(e){selections={};}
+
 Object.keys(artists).forEach(name=>{
  if(!Array.isArray(selections[name]))selections[name]=[];
- selections[name]=selections[name].filter(t=>artists[name].tracks.includes(t)).slice(0,10);
+ selections[name]=selections[name]
+  .filter(t=>artists[name].tracks.includes(t))
+  .slice(0,10);
 });
+
 function save(){
- try{localStorage.setItem("destiny-playlist",JSON.stringify(selections));}
- catch(e){notify("Sauvegarde locale indisponible.");}
+ try{
+  localStorage.setItem("destiny-playlist",JSON.stringify(selections));
+ }catch(e){
+  notify("Sauvegarde locale indisponible.");
+ }
 }
+
 function currentCity(){return cities[cityIndex];}
 function currentArtist(){return currentCity().artists[artistIndex];}
 function selected(){return selections[currentArtist()]||[];}
 
 function show(id){
- ["home","cities","concert","playlist","summary"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+ ["home","cities","concert","playlist","summary"].forEach(x=>{
+  document.getElementById(x).classList.add("hidden");
+ });
  document.getElementById(id).classList.remove("hidden");
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function home(){show("home");}
 function goCities(){renderCities();show("cities");}
 
-/* RECHERCHE AUTOMATIQUE DES PNG DANS PLUSIEURS DOSSIERS */
-function imagePathCandidates(type,slug){
- const folders=type==="cities"
- ?["assets/cities","assets/Cities","assets/city","assets/City","images/cities","images/Cities","images","cities","Cities","city",""]
- :["assets/posters","assets/Artists","assets/artists","assets/artist","images/posters","images/artists","images/Artists","posters","artists","Artists",""];
- const names=[
-  slug+".png",
-  slug.toUpperCase()+".png",
-  slug.replace(/-/g,"_")+".png",
-  slug.replace(/-/g," ")+".png"
- ];
- const paths=[];
- folders.forEach(folder=>names.forEach(file=>paths.push((folder?folder+"/":"")+file)));
- return [...new Set(paths)];
-}
-function loadImageWithFallback(img,paths,fallback){
- let index=0;
+/* CHARGEMENT DIRECT DES IMAGES DEPUIS LA RACINE */
+
+function loadImage(img,filename,fallback){
  img.onerror=()=>{
-  index++;
-  if(index<paths.length){img.src=paths[index];}
-  else{img.onerror=null;fallback();}
+  img.onerror=null;
+  fallback();
  };
- img.src=paths[0];
+ img.src=filename;
 }
 
-/* AFFICHAGE DES VILLES */
 function renderCities(){
  const grid=document.getElementById("cityGrid");
  grid.innerHTML="";
+
  cities.forEach((city,i)=>{
   const b=document.createElement("button");
   b.className="city-card";
+
   const image=document.createElement("div");
   image.className="city-image";
+
   const img=document.createElement("img");
   img.alt=city.name;
   img.loading="eager";
-  const slug=city.image.split("/").pop().replace(/\.png$/i,"");
-  loadImageWithFallback(img,imagePathCandidates("cities",slug),()=>{
-   image.innerHTML=`<div class="poster-fallback"><strong>${city.name}</strong><span>DESTINY WORLD TOUR</span></div>`;
+
+  loadImage(img,city.image,()=>{
+   image.innerHTML=`
+    <div class="poster-fallback">
+     <strong>${city.name}</strong>
+     <span>DESTINY WORLD TOUR</span>
+    </div>`;
   });
+
   image.appendChild(img);
+
   const info=document.createElement("div");
   info.className="city-info";
   info.innerHTML=`
    <div class="eyebrow">${city.flag} ${city.country}</div>
    <h3>${city.name}</h3>
    <p>DESTINY ÉVÉNEMENT</p>
-   <div class="city-artists">${city.artists[0]} ✦ ${city.artists[1]}</div>`;
+   <div class="city-artists">${city.artists[0]} ✦ ${city.artists[1]}</div>
+  `;
+
   b.append(image,info);
   b.onclick=()=>openConcert(i);
   grid.appendChild(b);
  });
 }
+
 function openConcert(i){
- cityIndex=i;artistIndex=0;
- document.getElementById("country").textContent=currentCity().flag+" "+currentCity().country;
+ cityIndex=i;
+ artistIndex=0;
+
+ document.getElementById("country").textContent=
+  currentCity().flag+" "+currentCity().country;
+
  document.getElementById("cityTitle").textContent=currentCity().name;
- renderTabs();renderArtist();show("concert");
+
+ renderTabs();
+ renderArtist();
+ show("concert");
 }
 
 /* ARTISTES */
+
 function renderTabs(){
  const el=document.getElementById("artistTabs");
  el.innerHTML="";
+
  currentCity().artists.forEach((name,i)=>{
   const b=document.createElement("button");
   b.className="artist-tab"+(artistIndex===i?" active":"");
   b.textContent=name;
+
   b.onclick=()=>{
    artistIndex=i;
    document.getElementById("search").value="";
-   renderTabs();renderArtist();
+   renderTabs();
+   renderArtist();
   };
+
   el.appendChild(b);
  });
 }
+
 function renderArtist(){
- const name=currentArtist(),a=artists[name];
+ const name=currentArtist();
+ const a=artists[name];
+
  document.getElementById("artistCity").textContent=a.city;
  document.getElementById("artistName").textContent=name;
  document.getElementById("artistTime").textContent=a.time;
+
  const poster=document.getElementById("artistPoster");
  poster.innerHTML="";
+
  const img=document.createElement("img");
- img.alt=name;img.loading="eager";
- const slug=a.poster.split("/").pop().replace(/\.png$/i,"");
- loadImageWithFallback(img,imagePathCandidates("posters",slug),()=>{
-  poster.innerHTML=`<div class="poster-fallback">
-   <strong>${name}</strong><span>DESTINY ÉVÉNEMENT</span>
-   <small style="margin-top:14px;color:#c5beb7">PNG introuvable : vérifie le dossier des affiches</small>
-  </div>`;
+ img.alt=name;
+ img.loading="eager";
+
+ loadImage(img,a.poster,()=>{
+  poster.innerHTML=`
+   <div class="poster-fallback">
+    <strong>${name}</strong>
+    <span>DESTINY ÉVÉNEMENT</span>
+   </div>`;
  });
+
  poster.appendChild(img);
  renderTracks();
 }
 
 /* CHANSONS */
+
 function renderTracks(){
- const a=artists[currentArtist()],arr=selected();
+ const a=artists[currentArtist()];
+ const arr=selected();
  const query=document.getElementById("search").value.toLowerCase();
+
  document.getElementById("counter").textContent=arr.length+" / 10";
+
  const list=document.getElementById("trackList");
  list.innerHTML="";
+
  a.tracks.forEach((song,i)=>{
   if(!song.toLowerCase().includes(query))return;
+
   const row=document.createElement("div");
   row.className="track-item";
+
   const cb=document.createElement("input");
-  cb.type="checkbox";cb.checked=arr.includes(song);
+  cb.type="checkbox";
+  cb.checked=arr.includes(song);
   cb.onchange=()=>toggleSong(song,cb.checked);
+
   const label=document.createElement("label");
   label.textContent=song;
   label.onclick=()=>toggleSong(song,!arr.includes(song));
+
   const number=document.createElement("span");
   number.className="track-num";
   number.textContent=String(i+1).padStart(2,"0");
+
   row.append(number,cb,label);
   list.appendChild(row);
  });
+
  renderPlaylist();
 }
+
 function toggleSong(song,checked){
  let arr=[...selected()];
+
  if(checked){
-  if(arr.length>=10){notify("Maximum 10 chansons par artiste !");renderTracks();return;}
+  if(arr.length>=10){
+   notify("Maximum 10 chansons par artiste !");
+   renderTracks();
+   return;
+  }
   if(!arr.includes(song))arr.push(song);
- }else{arr=arr.filter(x=>x!==song);}
+ }else{
+  arr=arr.filter(x=>x!==song);
+ }
+
  selections[currentArtist()]=arr;
- save();renderTracks();renderSummary();
+ save();
+ renderTracks();
+ renderSummary();
 }
+
 function clearArtist(){
  if(!confirm("Effacer les chansons de cet artiste ?"))return;
  selections[currentArtist()]=[];
- save();renderTracks();renderSummary();
+ save();
+ renderTracks();
+ renderSummary();
 }
 
 /* PLAYLIST */
+
 function renderPlaylist(){
  const container=document.getElementById("playlistContainer");
  container.innerHTML="";
+
  let total=0;
+
  Object.keys(artists).forEach(name=>{
   const arr=selections[name];
   if(!arr.length)return;
+
   total+=arr.length;
+
   const box=document.createElement("div");
   box.className="playlist-artist";
+
   const title=document.createElement("div");
   title.className="playlist-title";
-  title.innerHTML=`<h3>${name}</h3><span>${artists[name].city} — ${arr.length}/10</span>`;
+  title.innerHTML=`
+   <h3>${name}</h3>
+   <span>${artists[name].city} — ${arr.length}/10</span>
+  `;
+
   box.appendChild(title);
+
   arr.forEach((song,i)=>{
    const row=document.createElement("div");
    row.className="selected-track";
+
    const number=document.createElement("span");
    number.className="track-number";
    number.textContent=String(i+1).padStart(2,"0");
+
    const nameSpan=document.createElement("span");
-   nameSpan.className="track-name";nameSpan.textContent=song;
+   nameSpan.className="track-name";
+   nameSpan.textContent=song;
+
    const controls=document.createElement("div");
    controls.className="controls";
+
    const up=document.createElement("button");
-   up.textContent="↑";up.disabled=i===0;up.onclick=()=>moveSong(name,i,-1);
+   up.textContent="↑";
+   up.disabled=i===0;
+   up.onclick=()=>moveSong(name,i,-1);
+
    const down=document.createElement("button");
-   down.textContent="↓";down.disabled=i===arr.length-1;down.onclick=()=>moveSong(name,i,1);
+   down.textContent="↓";
+   down.disabled=i===arr.length-1;
+   down.onclick=()=>moveSong(name,i,1);
+
    const remove=document.createElement("button");
-   remove.textContent="×";remove.onclick=()=>removeSong(name,i);
+   remove.textContent="×";
+   remove.onclick=()=>removeSong(name,i);
+
    controls.append(up,down,remove);
    row.append(number,nameSpan,controls);
    box.appendChild(row);
   });
+
   container.appendChild(box);
  });
- if(total===0)container.innerHTML='<div class="empty" style="text-align:center">Aucune chanson sélectionnée pour le moment.</div>';
+
+ if(total===0){
+  container.innerHTML='<div class="empty" style="text-align:center">Aucune chanson sélectionnée pour le moment.</div>';
+ }
 }
+
 function moveSong(name,index,direction){
- const arr=selections[name],next=index+direction;
+ const arr=selections[name];
+ const next=index+direction;
+
  if(next<0||next>=arr.length)return;
+
  [arr[index],arr[next]]=[arr[next],arr[index]];
- save();renderPlaylist();renderSummary();
+
+ save();
+ renderPlaylist();
+ renderSummary();
 }
+
 function removeSong(name,index){
  selections[name].splice(index,1);
- save();renderPlaylist();renderSummary();
+ save();
+ renderPlaylist();
+ renderSummary();
+
  if(currentCity().artists.includes(name))renderTracks();
 }
-function goPlaylist(){renderPlaylist();show("playlist");}
+
+function goPlaylist(){
+ renderPlaylist();
+ show("playlist");
+}
 
 /* RÉCAPITULATIF */
+
 function renderSummary(){
  const box=document.getElementById("summaryBox");
- let total=0,html='<div class="eyebrow">DESTINY — WORLD TOUR</div>';
+ let total=0;
+ let html='<div class="eyebrow">DESTINY — WORLD TOUR</div>';
+
  cities.forEach(city=>{
   const cityArtists=city.artists.filter(name=>selections[name].length);
   if(!cityArtists.length)return;
+
   html+=`<h3>${city.flag} ${city.name}</h3>`;
+
   cityArtists.forEach(name=>{
-   const arr=selections[name];total+=arr.length;
-   html+=`<div class="summary-line"><strong>${name}</strong><span>${artists[name].time} — ${arr.length} TITRES</span></div>
-   <div style="font-size:11px;line-height:2;color:#c5beb7;padding:10px 0 18px">
-   ${arr.map((s,i)=>(i+1)+". "+escapeHTML(s)).join("<br>")}</div>`;
+   const arr=selections[name];
+   total+=arr.length;
+
+   html+=`
+    <div class="summary-line">
+     <strong>${name}</strong>
+     <span>${artists[name].time} — ${arr.length} TITRES</span>
+    </div>
+    <div style="font-size:11px;line-height:2;color:#c5beb7;padding:10px 0 18px">
+     ${arr.map((s,i)=>(i+1)+". "+escapeHTML(s)).join("<br>")}
+    </div>
+   `;
   });
  });
- if(!total)html+='<p>Choisis des chansons pour voir ta programmation ici.</p>';
- html+=`<div style="text-align:center;font:30px Anton;color:var(--gold);margin-top:30px">${total} TITRES SÉLECTIONNÉS</div>`;
+
+ if(!total){
+  html+='<p>Choisis des chansons pour voir ta programmation ici.</p>';
+ }
+
+ html+=`
+  <div style="text-align:center;font:30px Anton;color:var(--gold);margin-top:30px">
+   ${total} TITRES SÉLECTIONNÉS
+  </div>`;
+
  box.innerHTML=html;
 }
-function goSummary(){renderSummary();show("summary");}
+
+function goSummary(){
+ renderSummary();
+ show("summary");
+}
+
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
 }
 
 /* EXPORT ET PARTAGE */
+
 function getText(){
  let text="DESTINY ÉVÉNEMENT — MA PROGRAMMATION\n\n";
+
  cities.forEach(city=>{
   city.artists.forEach(name=>{
    const arr=selections[name];
    if(!arr.length)return;
+
    text+=city.name+" — "+name+" ("+artists[name].time+")\n";
    arr.forEach((s,i)=>text+=(i+1)+". "+s+"\n");
    text+="\n";
   });
  });
+
  return text;
 }
+
 function downloadSetlist(){
  const blob=new Blob([getText()],{type:"text/plain;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;a.download="DESTINY-ma-programmation.txt";
- a.click();URL.revokeObjectURL(url);
+
+ a.href=url;
+ a.download="DESTINY-ma-programmation.txt";
+ a.click();
+
+ URL.revokeObjectURL(url);
 }
+
 async function shareSetlist(){
  const text=getText();
+
  if(navigator.share){
-  try{await navigator.share({title:"DESTINY",text});}catch(e){}
+  try{
+   await navigator.share({title:"DESTINY",text});
+  }catch(e){}
  }else{
-  try{await navigator.clipboard.writeText(text);notify("Programmation copiée !");}
-  catch(e){notify("Partage indisponible.");}
+  try{
+   await navigator.clipboard.writeText(text);
+   notify("Programmation copiée !");
+  }catch(e){
+   notify("Partage indisponible.");
+  }
  }
 }
 
 /* NOTIFICATIONS */
+
 let toastTimer;
+
 function notify(message){
  const el=document.getElementById("toast");
- el.textContent=message;el.classList.add("show");
+ el.textContent=message;
+ el.classList.add("show");
+
  clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
 }
 
 /* INITIALISATION */
+
 renderCities();
 renderSummary();
 </script>
 </body>
 </html>
+
 
